@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/dragon_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/dragon_weapon.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/dragon_stats_3.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/dragon_4.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/dragon_description.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ri_three_claw_water_dragon_3"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "三爪水龙蛊"
+tier = 2
+value = 60
+effects = [ ExtResource( 6 ) ]
+weapon_id = "weapon_ri_three_claw_water_dragon"
+type = 1
+sets = [  ]
+scene = ExtResource( 3 )
+stats = ExtResource( 4 )
+upgrades_into = ExtResource( 5 )

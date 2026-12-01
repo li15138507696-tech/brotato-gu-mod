@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "召唤地龙贯通敌群并减速，终点引爆破土震波（50%伤害）。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2
+

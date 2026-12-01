@@ -1,0 +1,27 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+[ext_resource path="res://weapons/weapon_stats/ranged_weapon_stats.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/projectile.tscn" type="PackedScene" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/icon.tres" type="Texture" id=3]
+[resource]
+script = ExtResource( 1 )
+cooldown = 49
+damage = 24
+accuracy = 1.0
+crit_chance = 0.05
+crit_damage = 1.5
+min_range = 0
+max_range = 280
+knockback = 3
+effect_scale = 1.0
+scaling_stats = [ [ "stat_elemental_damage", 1.0 ] ]
+lifesteal = 0.0
+shooting_sounds = [  ]
+custom_on_cooldown_sprite = ExtResource( 3 )
+can_shoot_without_target = false
+nb_projectiles = 1
+piercing = 0
+bounce = 0
+can_bounce = false
+projectile_speed = 850
+projectile_scene = ExtResource( 2 )
+

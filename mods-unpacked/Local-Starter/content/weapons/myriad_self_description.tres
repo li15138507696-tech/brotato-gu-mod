@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "约每0.25秒召出一道力道虚影；每只留场3秒、可重复攻击，最多同时存在12只。单次命中造成武器伤害的50%。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2
+custom_args = [  ]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "自动展开持续雷盾，按品质减伤25%／30%／35%／40%；受击时连锁反伤。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2
+custom_args = [  ]

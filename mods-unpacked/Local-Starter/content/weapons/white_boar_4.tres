@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/beast_strength_weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/white_boar_gu_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/white_boar_weapon.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/white_boar_4_stats.tres" type="Resource" id=4]
+
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/white_boar_description.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ri_white_boar_gu_proto_4"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "白豕蛊"
+tier = 3
+value = 160
+effects = [ ExtResource( 6 ) ]
+growth_kill_threshold = 12
+tracking_text = "stats_gained"
+weapon_id = "weapon_ri_white_boar_gu"
+type = 0
+sets = [  ]
+scene = ExtResource( 3 )
+stats = ExtResource( 4 )

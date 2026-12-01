@@ -1,0 +1,39 @@
+[gd_resource type="Resource" load_steps=4 format=2]
+
+[ext_resource path="res://weapons/weapon_stats/ranged_weapon_stats.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/thunder_burst_projectile.tscn" type="PackedScene" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/thunder_burst_icon.tres" type="Texture" id=3]
+
+[resource]
+script = ExtResource( 1 )
+cooldown = 72
+damage = 14
+accuracy = 1
+crit_chance = 0.05
+crit_damage = 1.5
+min_range = 0
+max_range = 300
+knockback = 4
+effect_scale = 1
+scaling_stats = [ [ "stat_elemental_damage", 1.0 ] ]
+lifesteal = 0
+shooting_sounds = [  ]
+sound_db_mod = -5
+is_healing = false
+custom_on_cooldown_sprite = ExtResource( 3 )
+recoil = 0
+recoil_duration = 0.1
+additional_cooldown_every_x_shots = -1
+additional_cooldown_multiplier = -1
+speed_percent_modifier = 0
+can_shoot_without_target = false
+nb_projectiles = 1
+projectile_spread = 0
+piercing = 0
+piercing_dmg_reduction = 0
+bounce = 0
+bounce_dmg_reduction = 0.5
+can_bounce = false
+projectile_speed = 1300
+increase_projectile_speed_with_range = false
+projectile_scene = ExtResource( 2 )

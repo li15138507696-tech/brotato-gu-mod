@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "recipes": [
+    {
+      "killer_move_id": "ri_ice_blade_storm_mortal_v1",
+      "killer_move_name": "冰刃风暴",
+      "required_gu": [
+        {
+          "gu_id": "weapon_ri_ice_blade",
+          "gu_name": "冰刃蛊",
+          "count": 1,
+          "equipment_type": "weapon"
+        },
+        {
+          "gu_id": "item_ri_fierce_wind_gu",
+          "gu_name": "狂风蛊",
+          "count": 1,
+          "equipment_type": "item"
+        },
+        {
+          "gu_id": "item_ri_revolving_heel_gu",
+          "gu_name": "旋踵蛊",
+          "count": 1,
+          "equipment_type": "item"
+        }
+      ],
+      "optional_gu": [],
+      "path": "ice",
+      "killer_move_type": "area",
+      "unlock_condition": {},
+      "cooldown": 8,
+      "duration": 4,
+      "range": 360,
+      "effect_radius": 360,
+      "targets_neutrals": true,
+      "wave_cooldown": "reset",
+      "damage": 12,
+      "stat_scaling": {
+        "stat_elemental_damage": 1
+      },
+      "effect_scene": "",
+      "effect_script": "res://mods-unpacked/Local-Starter/systems/killer_moves/ice_blade_storm.gd",
+      "icon": "res://mods-unpacked/Local-Starter/content/textures/ice_blade_icon.tres",
+      "dao_mark_bonus": {
+        "ice": {
+          "damage": 0.01
+        }
+      },
+      "level_rules": {
+        "dao_path": "ice",
+        "thresholds": [
+          25,
+          50,
+          75
+        ]
+      },
+      "level_bonuses": [
+        {
+          "damage": 0.25
+        },
+        {
+          "range": 0.25
+        },
+        {
+          "duration": 0.25
+        }
+      ],
+      "canon_status": "A",
+      "realm": "mortal",
+      "recipe_verified": true,
+      "evidence_reviewed": true,
+      "path_completeness": 80,
+      "research_record": "docs/ice-path-canon-review.md",
+      "source_chapters": [
+        {
+          "chapter": "第一卷第167节：第四头？！",
+          "url": "https://www.citizenre.net/xianxia/ia2ey/172.html",
+          "evidence": "早期战斗明确列举冰刃、旋踵、狂风三蛊共同形成冰刃风暴；只采用本节版本，不替换成后期回忆的旋风蛊。",
+          "access": "搜索引擎正文索引；直接访问403"
+        },
+        {
+          "chapter": "第一卷第140节：古月青书VS白凝冰（上）",
+          "url": "https://www.piaotia.com/html/3/3355/1841156.html",
+          "evidence": "核对二转冰刃蛊、旋转冰风与移动切割的实际表现；三转白凝冰使用的仍为二转冰刃蛊。"
+        }
+      ],
+      "description": "三蛊齐备自动发动。每8秒生成随身冰刃风暴，持续4秒、范围360，每0.15秒造成12+100%元素伤害并轻微减速，可伤树木。只读取冰道道痕：每点+1%伤害；25/50/75点升至II/III/IV级。II级伤害系数+25%，III级范围+25%，IV级持续时间+25%、减速提高至30%。这些数值和虫体外观为游戏改编。",
+      "hit_interval": 0.15,
+      "level_notes": {
+        "4": "减速由15%提高到30%"
+      }
+    },
+    {
+      "killer_move_id": "ri_fire_sea_twin_dragons_mortal_v1",
+      "killer_move_name": "火海双蛟杀",
+      "required_gu": [
+        {
+          "gu_id": "weapon_ri_fire_snake",
+          "gu_name": "火蛇蛊",
+          "count": 2,
+          "equipment_type": "weapon"
+        },
+        {
+          "gu_id": "item_ri_fuel_oil_gu",
+          "gu_name": "燃油蛊",
+          "count": 1,
+          "equipment_type": "item"
+        },
+        {
+          "gu_id": "item_ri_fire_claw_gu",
+          "gu_name": "火爪蛊",
+          "count": 4,
+          "equipment_type": "item"
+        }
+      ],
+      "optional_gu": [],
+      "path": "flame",
+      "killer_move_type": "area",
+      "unlock_condition": {},
+      "cooldown": 8,
+      "duration": 6,
+      "range": 650,
+      "effect_radius": 260,
+      "targets_neutrals": true,
+      "wave_cooldown": "reset",
+      "damage": 10,
+      "stat_scaling": {
+        "stat_elemental_damage": 0.8
+      },
+      "effect_scene": "",
+      "effect_script": "res://mods-unpacked/Local-Starter/systems/killer_moves/fire_sea_twin_dragons.gd",
+      "icon": "res://mods-unpacked/Local-Starter/content/textures/fire_snake_icon.tres",
+      "dao_mark_bonus": {
+        "flame": {
+          "damage": 0.01
+        }
+      },
+      "level_rules": {
+        "dao_path": "flame",
+        "thresholds": [
+          25,
+          50,
+          75
+        ]
+      },
+      "level_bonuses": [
+        {
+          "damage": 0.25
+        },
+        {
+          "range": 0.25
+        },
+        {
+          "duration": 0.25
+        }
+      ],
+      "canon_status": "A",
+      "realm": "mortal",
+      "recipe_verified": true,
+      "evidence_reviewed": true,
+      "path_completeness": 80,
+      "research_record": "docs/fire-sea-twin-dragons-plan.md",
+      "source_chapters": [
+        {
+          "chapter": "第二卷第115节：胜和败",
+          "url": "https://www.sobqg.com/read/guzhenren/18153284.html",
+          "evidence": "燃油铺地，双火蛇引燃，四只火爪融入双蛇成为双蛟；后文一条火蛟受损对应损失一只火蛇蛊和两只火爪蛊。双蛇对应两只火蛇蛊为结合叙述的判断。"
+        }
+      ],
+      "hit_interval": 0.15,
+      "combat_note": "火海每跳为面板伤害；火蛟接触为面板2倍。命中附加原版燃烧，每跳为命中伤害25%（至少1），共4跳；燃油蛊+2，每只火爪蛊+1。",
+      "description": "每8秒在目标处铺设半径260的火海，持续6秒；每0.15秒造成面板伤害，两条火蛟在火海中追敌，接触攻击为面板2倍，同一敌人每0.15秒最多受到一次双蛟伤害。只读取炎道道痕。炎道25/50/75点升阶；II伤害系数+25%，III范围+25%，IV持续时间+25%。所有数值为游戏改编。 火海及火蛟命中点燃敌人，燃油蛊与火爪蛊强化燃烧。"
+    },
+    {
+      "killer_move_id": "ri_giant_spirit_mortal_v1",
+      "killer_move_name": "巨灵变",
+      "required_gu": [
+        {
+          "gu_id": "weapon_ri_giant_spirit_body_gu",
+          "gu_name": "巨灵身蛊",
+          "count": 1
+        },
+        {
+          "gu_id": "item_ri_giant_spirit_heart_gu",
+          "gu_name": "巨灵心蛊",
+          "count": 1
+        },
+        {
+          "gu_id": "item_ri_giant_spirit_will_gu",
+          "gu_name": "巨灵意蛊",
+          "count": 1
+        }
+      ],
+      "optional_gu": [],
+      "path": "strength",
+      "killer_move_type": "defense",
+      "unlock_condition": {
+        "type": "equipped_gu"
+      },
+      "cooldown": 8,
+      "duration": 3,
+      "wave_cooldown": "reset",
+      "melee_damage_bonus": 0.6,
+      "melee_speed_bonus": 0.3,
+      "effect_scene": "",
+      "effect_script": "res://mods-unpacked/Local-Starter/systems/killer_moves/giant_spirit.gd",
+      "icon": "res://mods-unpacked/Local-Starter/content/textures/giant_spirit_body_icon.tres",
+      "dao_mark_bonus": {
+        "strength": {
+          "damage": 0.004
+        }
+      },
+      "level_rules": {
+        "dao_path": "strength",
+        "thresholds": [
+          25,
+          50,
+          75
+        ]
+      },
+      "level_bonuses": [
+        {
+          "damage": 0.25
+        },
+        {
+          "duration": 0.2
+        },
+        {
+          "damage": 0.25,
+          "duration": 0.15
+        }
+      ],
+      "canon_status": "A",
+      "realm": "mortal",
+      "recipe_verified": true,
+      "evidence_reviewed": true,
+      "path_completeness": 80,
+      "research_record": "docs/giant-spirit-canon-review.md",
+      "source_chapters": [
+        {
+          "chapter": "第二卷第120节《方源vs巨开碑（下）》",
+          "url": "https://www.piaotia.com/html/3/3355/2277266.html",
+          "evidence": "巨开碑同时催动四转巨灵心蛊、巨灵身蛊、巨灵意蛊施展巨灵变，身形、气力与心力大增。象牙白甲、硬气蛊、龙行虎步另行催动。"
+        }
+      ],
+      "description": "三蛊齐备自动变身。每8秒发动，基础持续3秒，体型扩大并使近战武器伤害提高60%、攻击频率约提高30%。只读取力道道痕。数值和虫体外观为游戏改编。"
+    }
+  ]
+}

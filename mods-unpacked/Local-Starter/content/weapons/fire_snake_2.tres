@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/fire_snake_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/fire_snake_weapon.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/fire_snake_2_stats.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/fire_snake_3.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/fire_snake_description.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ri_fire_snake_proto_2"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "火蛇蛊"
+tier = 1
+value = 30
+effects = [ ExtResource( 6 ) ]
+weapon_id = "weapon_ri_fire_snake"
+type = 1
+sets = [  ]
+scene = ExtResource( 3 )
+stats = ExtResource( 4 )
+upgrades_into = ExtResource( 5 )

@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "beast_strength_growth_rule": {
+    "applies_to": "gu_that_directly_grants_beast_strength",
+    "reward_stat": "stat_melee_damage",
+    "reward_amount": 1,
+    "progress_carries_across_waves": true,
+    "weapon_kills": "own_attacks_only",
+    "item_kills": "all_player_kills_while_owned",
+    "per_equipment_copy": true,
+    "origin": "game_design"
+  },
+  "gu": [
+    {
+      "gu_id": "gu_moon_blade_prototype",
+      "name_zh": "月光蛊（原型）",
+      "origin": "game_design",
+      "evidence_grade": "D",
+      "source_volume": null,
+      "source_chapter": null,
+      "verification_status": "unverified",
+      "weapon_family_id": "weapon_ri_moon_blade",
+      "attack_type": "ranged_projectile",
+      "scaling_school": "elemental",
+      "rank": null,
+      "levels": [
+        {
+          "weapon_id": "weapon_ri_moon_blade_proto",
+          "tier": 0,
+          "value": 15,
+          "damage": 8,
+          "cooldown": 45
+        },
+        {
+          "weapon_id": "weapon_ri_moon_blade_proto_2",
+          "tier": 1,
+          "value": 30,
+          "damage": 13,
+          "cooldown": 42
+        },
+        {
+          "weapon_id": "weapon_ri_moon_blade_proto_3",
+          "tier": 2,
+          "value": 60,
+          "damage": 20,
+          "cooldown": 39
+        },
+        {
+          "weapon_id": "weapon_ri_moon_blade_proto_4",
+          "tier": 3,
+          "value": 120,
+          "damage": 30,
+          "cooldown": 36
+        }
+      ],
+      "stats_common": {
+        "bounce": 0,
+        "piercing": 99,
+        "piercing_dmg_reduction": 0
+      }
+    },
+    {
+      "gu_id": "gu_white_boar_prototype",
+      "name_zh": "白豕蛊（原型）",
+      "origin": "canon",
+      "evidence_grade": "B",
+      "source_volume": null,
+      "source_chapter": 288,
+      "source_url": "https://asurascans.com/novels/reverend-insanity/chapter/288",
+      "verification_status": "english_chapter_checked_chinese_text_pending",
+      "canonical_ability": "提供豕力；与全力以赴蛊配合可打出豕力虚影",
+      "gameplay_origin": "game_design",
+      "gameplay_evidence_grade": "D",
+      "weapon_family_id": "weapon_ri_white_boar_gu",
+      "attack_type": "melee_thrust",
+      "scaling_school": "strength",
+      "phantom_damage_multiplier": 2,
+      "phantom_range_multiplier": 2,
+      "phantom_residue": {
+        "duration_seconds": 0.65,
+        "tick_interval_seconds": 0.2,
+        "damage_fraction_of_phantom": 0.25,
+        "max_ticks": 3
+      },
+      "kill_growth": {
+        "stat": "stat_melee_damage",
+        "amount": 1,
+        "kills_by_tier": [
+          20,
+          18,
+          16,
+          12
+        ],
+        "per_weapon_slot": true,
+        "progress_carries_across_waves": true,
+        "kill_sources": [
+          "melee",
+          "phantom",
+          "phantom_residue"
+        ],
+        "origin": "game_design",
+        "reference": "Brotato ghost weapon progression"
+      },
+      "rank": null,
+      "levels": [
+        {
+          "weapon_id": "weapon_ri_white_boar_gu_proto",
+          "tier": 0,
+          "value": 20,
+          "damage": 7,
+          "cooldown": 50,
+          "phantom_chance": 0.15
+        },
+        {
+          "weapon_id": "weapon_ri_white_boar_gu_proto_2",
+          "tier": 1,
+          "value": 40,
+          "damage": 11,
+          "cooldown": 46,
+          "phantom_chance": 0.25
+        },
+        {
+          "weapon_id": "weapon_ri_white_boar_gu_proto_3",
+          "tier": 2,
+          "value": 80,
+          "damage": 17,
+          "cooldown": 42,
+          "phantom_chance": 0.35
+        },
+        {
+          "weapon_id": "weapon_ri_white_boar_gu_proto_4",
+          "tier": 3,
+          "value": 160,
+          "damage": 25,
+          "cooldown": 38,
+          "phantom_chance": 0.45
+        }
+      ]
+    },
+    {
+      "gu_id": "gu_all_out_effort_prototype",
+      "name_zh": "全力以赴蛊（原型）",
+      "origin": "canon",
+      "evidence_grade": "B",
+      "source_volume": null,
+      "source_chapter": 288,
+      "source_url": "https://asurascans.com/novels/reverend-insanity/chapter/288",
+      "verification_status": "english_chapter_checked_chinese_text_pending",
+      "canonical_ability": "辅助已有兽力攻击稳定催发兽力虚影；不能凭空提供兽力",
+      "gameplay_origin": "game_design",
+      "gameplay_evidence_grade": "D",
+      "equipment_type": "legendary_item",
+      "item_id": "item_ri_all_out_effort_gu_proto",
+      "tier": 3,
+      "value": 120,
+      "max_nb": 1,
+      "phantom_chance_with_item": 1,
+      "rank": null
+    },
+    {
+      "gu_id": "gu_ice_blade_prototype",
+      "name_zh": "冰刃蛊（原型）",
+      "origin": "canon_name_gameplay_original",
+      "weapon_family_id": "weapon_ri_ice_blade",
+      "attack_type": "orbiting_ice_blades",
+      "scaling_school": "elemental",
+      "shop_tiers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "starting_weapon": true,
+      "source_url": "https://www.citizenre.net/xianxia/ia2ey/172.html",
+      "gameplay_origin": "game_design",
+      "note": "冰刃风暴为蛊虫组合效果；单只冰刃蛊的环绕攻击是游戏设计"
+    },
+    {
+      "gu_id": "gu_blood_moon_prototype",
+      "name_zh": "血月蛊（原型）",
+      "origin": "canon_name_gameplay_original",
+      "weapon_family_id": "weapon_ri_blood_moon",
+      "attack_type": "blood_crescent_with_bleed",
+      "scaling_school": "elemental",
+      "shop_tiers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "starting_weapon": true,
+      "source_url": "https://www.piaotia.com/html/3/3355/1862406.html",
+      "gameplay_origin": "game_design",
+      "bleed_ticks": 4,
+      "bleed_interval_seconds": 0.25
+    },
+    {
+      "gu_id": "gu_thunder_shield_prototype",
+      "name_zh": "雷盾蛊（原型）",
+      "origin": "canon_name_gameplay_original",
+      "weapon_family_id": "weapon_ri_thunder_shield",
+      "attack_type": "on_damage_lightning_retaliation",
+      "scaling_school": "elemental",
+      "shop_tiers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "starting_weapon": true,
+      "source_url": "https://www.sobqg.com/read/guzhenren/18153138.html",
+      "gameplay_origin": "game_design",
+      "shield_seconds_by_tier": [
+        3,
+        3.3,
+        3.6,
+        4
+      ],
+      "damage_reduction_by_tier": [
+        0.25,
+        0.3,
+        0.35,
+        0.4
+      ],
+      "mechanism": "temporary_armor_equivalent"
+    },
+    {
+      "gu_id": "gu_soul_beast_command_prototype",
+      "name_zh": "魂兽令（原创战斗表现）",
+      "origin": "canon_name_gameplay_original",
+      "equipment_type": "legendary_item",
+      "item_id": "item_ri_soul_beast_command_gu_proto",
+      "attack_type": "kill_to_charmed_ally",
+      "shop_tiers": [
+        3
+      ],
+      "starting_weapon": false,
+      "conversion_chance": 1,
+      "ally_limit": null,
+      "ally_duration_seconds": 8,
+      "ally_health_fraction": 0.4,
+      "source_url": "https://www.hetushu.com/book/7640/5346883.html",
+      "gameplay_origin": "game_design"
+    },
+    {
+      "gu_id": "gu_fierce_wind",
+      "name_zh": "狂风蛊",
+      "origin": "canon_name_gameplay_original",
+      "equipment_type": "item",
+      "item_id": "item_ri_fierce_wind_gu",
+      "shop_tiers": [
+        1
+      ],
+      "gameplay_origin": "game_design",
+      "canonical_rank": null,
+      "description": "风类支援组件；蓝色品质与射程加成为游戏数值",
+      "required_by": [
+        "ri_ice_blade_storm_mortal_v1"
+      ]
+    },
+    {
+      "gu_id": "gu_revolving_heel",
+      "name_zh": "旋踵蛊",
+      "origin": "canon_name_gameplay_original",
+      "equipment_type": "item",
+      "item_id": "item_ri_revolving_heel_gu",
+      "shop_tiers": [
+        1
+      ],
+      "gameplay_origin": "game_design",
+      "canonical_rank": null,
+      "description": "转身辅助；蓝色品质与攻击速度加成为游戏数值",
+      "required_by": [
+        "ri_ice_blade_storm_mortal_v1"
+      ]
+    }
+  ],
+  "auxiliary_gu_equipment_rule": "native_item"
+}

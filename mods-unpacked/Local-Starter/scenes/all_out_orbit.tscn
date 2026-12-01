@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/all_out_effort_gu_icon.tres" type="Texture" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/all_out_orbit.gd" type="Script" id=2]
+
+[node name="AllOutEffortGuOrbit" type="Sprite"]
+texture = ExtResource( 1 )
+scale = Vector2( 0.55, 0.55 )
+z_index = 1
+script = ExtResource( 2 )

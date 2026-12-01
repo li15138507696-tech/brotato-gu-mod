@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "初入修行随机开窍（十绝／甲／乙／丙／丁），依一至五转积蓄真元破境；实战催蛊累积流派熟练与道痕，同道相辅、异道互斥，流派境界可化解互斥并缩减杀招冷却。独立杀招由已核实凡蛊自动解锁，不占武器槽。"
+value = 0
+custom_key = "ri_fang_yuan_traits"
+storage_method = 0
+effect_sign = 2

@@ -1,0 +1,24 @@
+{
+  "reason": "用户决定移除仙道万我；仅保存历史记录，不注册为当前内容",
+  "entries": [
+    {
+      "gu_id": "gu_myriad_self_prototype",
+      "name_zh": "万我（杀招·原创装备化）",
+      "origin": "canon_killer_move_gameplay_original",
+      "weapon_family_id": "weapon_ri_myriad_self",
+      "attack_type": "persistent_strength_phantoms",
+      "scaling_school": "melee",
+      "shop_tiers": [
+        3
+      ],
+      "starting_weapon": false,
+      "spawn_interval_seconds": 0.25,
+      "phantom_lifetime_seconds": 3,
+      "active_limit_per_weapon": 12,
+      "phantom_attack_interval_seconds": 1.5,
+      "phantom_damage_fraction": 0.5,
+      "source_url": "https://www.sobqg.com/read/guzhenren/18153753.html",
+      "gameplay_origin": "game_design"
+    }
+  ]
+}

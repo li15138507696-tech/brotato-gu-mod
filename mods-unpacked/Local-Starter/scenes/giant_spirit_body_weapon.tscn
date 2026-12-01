@@ -1,0 +1,43 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://weapons/weapon.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/giant_spirit_body_weapon.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/moon_blade_sprite.gd" type="Script" id=3]
+[ext_resource path="res://weapons/shooting_behaviors/melee_weapon_shooting_behavior.gd" type="Script" id=4]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/gu_orbit.gd" type="Script" id=5]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/giant_spirit_body_icon.tres" type="Texture" id=6]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 34, 22 )
+
+[sub_resource type="CircleShape2D" id=2]
+resource_local_to_scene = true
+radius = 96.0
+
+[node name="GiantSpiritBodyGu" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+
+[node name="Sprite" parent="." index="0"]
+visible = false
+position = Vector2( 17, 0 )
+script = ExtResource( 3 )
+image_path = "res://mods-unpacked/Local-Starter/assets/giant_spirit_strike_heavy.png"
+target_size = Vector2( 120, 90 )
+
+[node name="Collision" parent="Sprite/Hitbox" index="0"]
+shape = SubResource( 1 )
+
+[node name="ShootingBehavior" parent="." index="4"]
+script = ExtResource( 4 )
+
+[node name="CollisionShape2D" parent="Range" index="0"]
+shape = SubResource( 2 )
+
+[node name="GuBody" type="Sprite" parent="."]
+scale = Vector2( 0.62, 0.62 )
+texture = ExtResource( 6 )
+
+[node name="GuOrbit" type="Node2D" parent="."]
+script = ExtResource( 5 )
+
+[editable path="Sprite/Hitbox"]

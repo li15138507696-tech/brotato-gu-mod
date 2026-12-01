@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "近战挥击。与巨灵心蛊、巨灵意蛊同时持有时自动解锁巨灵变。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2

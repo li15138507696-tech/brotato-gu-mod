@@ -1,0 +1,11 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "催动水流向前溅射，波及至多 3 名近敌（造成 50% 溅射伤害），命中附带 20% 缓速并可叠加。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2
+

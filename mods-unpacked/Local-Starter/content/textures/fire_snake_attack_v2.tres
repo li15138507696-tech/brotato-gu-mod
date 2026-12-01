@@ -1,0 +1,6 @@
+[gd_resource type="ImageTexture" load_steps=2 format=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/raw_png_image_texture.gd" type="Script" id=1]
+[resource]
+script = ExtResource( 1 )
+source_path = "res://mods-unpacked/Local-Starter/assets/fire_snake_attack_v2.png"
+target_size = Vector2( 768, 512 )

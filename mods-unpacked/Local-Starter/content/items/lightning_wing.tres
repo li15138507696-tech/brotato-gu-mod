@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/lightning_wing_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/items/lightning_wing_stat.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/items/lightning_wing_description.tres" type="Resource" id=4]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_ri_lightning_wing_gu"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "雷翼蛊"
+tier = 1
+value = 48
+effects = [ ExtResource( 3 ), ExtResource( 4 ) ]
+max_nb = 1
+item_appearances = [  ]
+tags = [ "stat_speed" ]
+minimum_difficulty = 0

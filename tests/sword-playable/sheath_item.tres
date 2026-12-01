@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/sword/item_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/lightning_wing_icon.tres" type="Texture" id=2]
+[resource]
+script = ExtResource( 1 )
+my_id = "item_sword_diagnostic_scabbard"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "归鞘蛊（原创试作）"
+tier = 1
+value = 48
+max_nb = 1
+item_appearances = [  ]
+tags = [  ]
+minimum_difficulty = 0

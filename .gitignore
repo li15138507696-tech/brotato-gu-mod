@@ -1,0 +1,9 @@
+/brotato-project/
+/tools/
+*.zip
+*.pck
+/dist/
+/.codex/
+/brotato-vfx-godot-*/
+/comtypes-gen-*.lock
+/weapon.gd

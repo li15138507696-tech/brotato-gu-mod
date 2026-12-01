@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "剑道辅助蛊（不占武器槽）：与剑蛊、归鞘蛊同持，每三轮归剑自动发出「万剑归宗」剑阵。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2

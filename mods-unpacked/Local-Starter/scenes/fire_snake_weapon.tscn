@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://weapons/weapon.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/fire_snake_weapon.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/moon_blade_sprite.gd" type="Script" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/gu_orbit.gd" type="Script" id=4]
+
+[node name="fire_snake" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+
+[node name="Sprite" parent="." index="0"]
+position = Vector2( 0, 0 )
+scale = Vector2( 0.6, 0.6 )
+script = ExtResource( 3 )
+image_path = "res://mods-unpacked/Local-Starter/assets/fire_snake_gu_v2.png"
+target_size = Vector2( 96, 64 )
+
+[node name="Muzzle" parent="Sprite" index="1"]
+position = Vector2( 24, 0 )
+
+[node name="GuOrbit" type="Node2D" parent="."]
+script = ExtResource( 4 )
+
+[editable path="Sprite/Hitbox"]

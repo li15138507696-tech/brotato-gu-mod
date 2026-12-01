@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "【一转食道辅助蛊】可精炼一转青铜真元（有效小境界+1、精纯翻倍、催蛊耗元减半），真元恢复 +8%。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2

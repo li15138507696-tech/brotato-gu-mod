@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/ice/cold_marrow_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/ice/cold_marrow_description.tres" type="Resource" id=3]
+[ext_resource path="res://items/global/effect.gd" type="Script" id=4]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 4 )
+key = "stat_armor"
+value = 3
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_ri_cold_marrow_gu"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "寒髓蛊"
+tier = 1
+value = 58
+effects = [ SubResource( 1 ), ExtResource( 3 ) ]
+max_nb = 1

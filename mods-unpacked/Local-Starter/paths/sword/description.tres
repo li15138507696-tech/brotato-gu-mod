@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "自动御使飞剑穿梭索敌并回返斩击（按品质放出 1~4 柄飞剑）。集齐砺锋蛊、归鞘蛊自动施展杀招「万剑归宗」。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2

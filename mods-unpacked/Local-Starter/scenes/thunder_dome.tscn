@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/thunder_dome.gd" type="Script" id=1]
+
+[node name="ThunderDome" type="Sprite"]
+script = ExtResource( 1 )
+image_path = "res://mods-unpacked/Local-Starter/assets/thunder_dome_effect.png"
+target_size = Vector2( 210, 150 )

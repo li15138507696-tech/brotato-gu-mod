@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "发射血色月牙；命中后每0.25秒造成一次流血伤害，共4次。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2
+custom_args = [  ]

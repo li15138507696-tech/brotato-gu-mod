@@ -1,0 +1,42 @@
+[gd_resource type="Resource" load_steps=9 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/strength/earth_blade_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/strength/earth_blade_weapon.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/strength/earth_blade_description.tres" type="Resource" id=4]
+[ext_resource path="res://weapons/weapon_stats/melee_weapon_stats.gd" type="Script" id=5]
+[ext_resource path="res://weapons/melee_sounds/whoosh_swish_high_big_01.wav" type="AudioStream" id=6]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/strength/earth_blade_2.tres" type="Resource" id=7]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 5 )
+cooldown = 44
+damage = 15
+accuracy = 1.0
+crit_chance = 0.20
+crit_damage = 1.5
+min_range = 0
+max_range = 210
+knockback = 14
+scaling_stats = [ [ "stat_melee_damage", 0.8 ] ]
+shooting_sounds = [ ExtResource( 6 ) ]
+sound_db_mod = -9
+attack_type = 1
+attack_duration = 0.55
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ri_earth_blade_gu_1"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "土刃蛊"
+tier = 0
+value = 18
+effects = [ ExtResource( 4 ) ]
+weapon_id = "weapon_ri_earth_blade_gu"
+type = 0
+sets = [  ]
+scene = ExtResource( 3 )
+stats = SubResource( 1 )
+upgrades_into = ExtResource( 7 )

@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://weapons/weapon.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/wood/weapon.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/wood/icon.tres" type="Texture" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/gu_orbit.gd" type="Script" id=4]
+
+[node name="FlyingLeafGu" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+
+[node name="Sprite" parent="." index="0"]
+scale = Vector2( 0.6, 0.6 )
+texture = ExtResource( 3 )
+
+[node name="GuOrbit" type="Node2D" parent="."]
+script = ExtResource( 4 )
+
+[editable path="Sprite/Hitbox"]

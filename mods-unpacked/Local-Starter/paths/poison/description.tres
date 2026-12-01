@@ -1,0 +1,10 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "自动向附近敌人施毒，持续8秒，每0.5秒造成元素伤害；重复命中最多叠加3层并刷新持续时间，3层时造成额外毒伤。毒素可向附近敌人传递，传递毒伤较弱。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2

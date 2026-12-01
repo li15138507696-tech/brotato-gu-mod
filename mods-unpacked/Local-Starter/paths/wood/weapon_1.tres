@@ -1,0 +1,43 @@
+[gd_resource type="Resource" load_steps=9 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/wood/icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/wood/weapon.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/wood/description.tres" type="Resource" id=4]
+[ext_resource path="res://weapons/weapon_stats/ranged_weapon_stats.gd" type="Script" id=5]
+[ext_resource path="res://weapons/melee_sounds/whoosh_swish_high_big_01.wav" type="AudioStream" id=6]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/wood/weapon_2.tres" type="Resource" id=7]
+
+[sub_resource type="Resource" id=1]
+script = ExtResource( 5 )
+cooldown = 120
+damage = 15
+accuracy = 1.0
+crit_chance = 0.15
+crit_damage = 1.5
+min_range = 0
+max_range = 340
+knockback = 6
+scaling_stats = [ [ "stat_elemental_damage", 0.7 ] ]
+shooting_sounds = [ ExtResource( 6 ) ]
+sound_db_mod = -12
+nb_projectiles = 3
+can_bounce = false
+projectile_speed = 780
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ri_flying_leaf_gu_1"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "飞叶蛊"
+tier = 0
+value = 18
+effects = [ ExtResource( 4 ) ]
+weapon_id = "weapon_ri_flying_leaf_gu"
+type = 1
+sets = [  ]
+scene = ExtResource( 3 )
+stats = SubResource( 1 )
+upgrades_into = ExtResource( 7 )

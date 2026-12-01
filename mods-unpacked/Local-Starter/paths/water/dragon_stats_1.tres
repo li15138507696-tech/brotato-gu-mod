@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://weapons/weapon_stats/ranged_weapon_stats.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/arrow_projectile.tscn" type="PackedScene" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/dragon_icon.tres" type="Texture" id=3]
+[ext_resource path="res://weapons/melee_sounds/whoosh_swish_high_big_01.wav" type="AudioStream" id=4]
+[ext_resource path="res://weapons/melee_sounds/whoosh_swish_high_big_02.wav" type="AudioStream" id=5]
+
+[resource]
+script = ExtResource( 1 )
+cooldown = 96
+damage = 18
+accuracy = 1.0
+crit_chance = 0.08
+crit_damage = 1.75
+min_range = 0
+max_range = 210
+knockback = 8
+effect_scale = 1.0
+scaling_stats = [ [ "stat_elemental_damage", 1.0 ] ]
+lifesteal = 0.0
+shooting_sounds = [ ExtResource( 4 ), ExtResource( 5 ) ]
+sound_db_mod = -8
+custom_on_cooldown_sprite = ExtResource( 3 )
+can_shoot_without_target = false
+nb_projectiles = 1
+piercing = 0
+piercing_dmg_reduction = 0.0
+projectile_speed = 650
+projectile_scene = ExtResource( 2 )

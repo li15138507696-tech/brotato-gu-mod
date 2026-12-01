@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=5 format=2]
+
+[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/soul_beast_command_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/items/soul_beast_charm_marker.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/items/soul_beast_description.tres" type="Resource" id=4]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "item_ri_soul_beast_command_gu_proto"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "魂兽令"
+tier = 3
+value = 120
+effects = [ ExtResource( 3 ), ExtResource( 4 ) ]
+max_nb = 1
+item_appearances = [  ]
+tags = [  ]
+minimum_difficulty = 0

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/arrow_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/arrow_weapon.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/arrow_stats_4.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Local-Starter/paths/water/arrow_description.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ri_spiral_water_arrow_4"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "螺旋水箭蛊"
+tier = 3
+value = 120
+effects = [ ExtResource( 6 ) ]
+weapon_id = "weapon_ri_spiral_water_arrow"
+type = 1
+sets = [  ]
+scene = ExtResource( 3 )
+stats = ExtResource( 4 )

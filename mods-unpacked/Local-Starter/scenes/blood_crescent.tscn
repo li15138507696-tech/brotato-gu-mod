@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://projectiles/player_projectile.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/blood_crescent.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/moon_blade_sprite.gd" type="Script" id=3]
+
+[node name="BloodCrescent" instance=ExtResource( 1 )]
+script = ExtResource( 2 )
+
+[node name="Sprite" parent="." index="0"]
+scale = Vector2( 0.82, 0.82 )
+script = ExtResource( 3 )
+image_path = "res://mods-unpacked/Local-Starter/assets/blood_crescent_effect.png"
+target_size = Vector2( 100, 56 )
+
+[editable path="Hitbox"]

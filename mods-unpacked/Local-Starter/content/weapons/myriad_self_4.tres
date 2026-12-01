@@ -1,0 +1,24 @@
+[gd_resource type="Resource" load_steps=6 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/myriad_self_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/myriad_self_weapon.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/myriad_self_4_stats.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/myriad_self_description.tres" type="Resource" id=5]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ri_myriad_self_proto_4"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "万我（杀招·原创装备化）"
+tier = 3
+value = 120
+effects = [ ExtResource( 5 ) ]
+weapon_id = "weapon_ri_myriad_self"
+type = 0
+sets = [  ]
+scene = ExtResource( 3 )
+stats = ExtResource( 4 )
+upgrades_into = null

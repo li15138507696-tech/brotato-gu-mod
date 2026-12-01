@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "力道兽力蛊，近战重击并可唤出白豕兽影冲撞敌群；配全力以赴蛊必定唤出兽影。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2

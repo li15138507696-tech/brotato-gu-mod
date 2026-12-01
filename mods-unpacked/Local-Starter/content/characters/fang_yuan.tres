@@ -1,0 +1,35 @@
+[gd_resource type="Resource" load_steps=15 format=2]
+
+[ext_resource path="res://mods-unpacked/Local-Starter/content/characters/fang_yuan_character_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/fang_yuan_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/characters/fang_yuan_appearance.tres" type="Resource" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/moon_blade_1.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/white_boar_1.tres" type="Resource" id=5]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/ice_blade_1.tres" type="Resource" id=6]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/blood_moon_1.tres" type="Resource" id=7]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/thunder_shield_1.tres" type="Resource" id=8]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/characters/fang_yuan_hp.tres" type="Resource" id=9]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/characters/fang_yuan_damage.tres" type="Resource" id=10]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/characters/fang_yuan_attack_speed.tres" type="Resource" id=11]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/characters/fang_yuan_luck.tres" type="Resource" id=12]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/characters/fang_yuan_pickup_range.tres" type="Resource" id=13]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/characters/fang_yuan_traits_description.tres" type="Resource" id=14]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "character_ri_fang_yuan_proto"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "古月方源"
+tracking_text = "ri_fang_yuan_status"
+tier = 0
+value = 1
+effects = [ ExtResource( 9 ), ExtResource( 10 ), ExtResource( 11 ), ExtResource( 12 ), ExtResource( 13 ), ExtResource( 14 ) ]
+item_appearances = [ ExtResource( 3 ) ]
+tags = [  ]
+max_nb = -1
+minimum_difficulty = 0
+starting_weapons = [ ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 7 ), ExtResource( 8 ) ]
+starting_items = [  ]
+required_item_set = ""

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/textures/moonlight_gu_icon.tres" type="Texture" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/moon_blade_weapon.tscn" type="PackedScene" id=3]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/moon_blade_1_stats.tres" type="Resource" id=4]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/moon_blade_2.tres" type="Resource" id=5]
+
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/moon_blade_description.tres" type="Resource" id=6]
+
+[resource]
+script = ExtResource( 1 )
+my_id = "weapon_ri_moon_blade_proto"
+unlocked_by_default = true
+can_be_looted = true
+icon = ExtResource( 2 )
+name = "月光蛊"
+tier = 0
+value = 15
+effects = [ ExtResource( 6 ) ]
+weapon_id = "weapon_ri_moon_blade"
+type = 1
+sets = [  ]
+scene = ExtResource( 3 )
+stats = ExtResource( 4 )
+upgrades_into = ExtResource( 5 )

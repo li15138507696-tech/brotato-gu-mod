@@ -1,0 +1,15 @@
+{
+  "name": "Starter",
+  "namespace": "Local",
+  "version_number": "0.1.0",
+  "description": "Reverend Insanity M1 gameplay prototype. 飞叶蛊、魂灯蛊、影球蛊、炎甲蛊、寒髓蛊和土刃蛊的玩法来源为《我的蛊界冒险物语》。",
+  "website_url": "",
+  "dependencies": [],
+  "extra": {
+    "godot": {
+      "authors": ["Local"],
+      "compatible_mod_loader_version": ["6.3.0"],
+      "compatible_game_version": ["1.2.0.3"]
+    }
+  }
+}

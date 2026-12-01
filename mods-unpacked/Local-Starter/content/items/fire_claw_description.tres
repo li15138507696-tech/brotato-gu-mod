@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "辅助蛊（不占武器槽）。每只使炎道灼烧每跳伤害 +1；集齐四只火爪蛊、两把火蛇蛊与燃油蛊解锁杀招「火海双蛟杀」。"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2

@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://projectiles/player_projectile.tscn" type="PackedScene" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/moon_blade_sprite.gd" type="Script" id=2]
+[ext_resource path="res://mods-unpacked/Local-Starter/scenes/boar_phantom.gd" type="Script" id=3]
+[ext_resource path="res://resources/shaders/outline.gdshader" type="Shader" id=4]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 34, 17 )
+
+[sub_resource type="ShaderMaterial" id=2]
+resource_local_to_scene = true
+shader = ExtResource( 4 )
+shader_param/width = 2.0
+shader_param/alpha = 1.0
+shader_param/desaturation = 0.0
+shader_param/texture_size = Vector2( 180, 90 )
+shader_param/outline_color_0 = Color( 0.04, 0.28, 0.53, 0.95 )
+shader_param/outline_color_1 = Color( 0.11, 0.63, 0.85, 0.45 )
+shader_param/outline_color_2 = Color( 0, 0, 0, 0 )
+shader_param/outline_color_3 = Color( 0, 0, 0, 0 )
+
+[node name="BoarPhantom" instance=ExtResource( 1 )]
+script = ExtResource( 3 )
+rotation_speed = 0
+stop_delay = 39.0
+clear_material_when_pooled = false
+
+[node name="Sprite" parent="." index="0"]
+scale = Vector2( 1, 1 )
+material = SubResource( 2 )
+script = ExtResource( 2 )
+image_path = "res://mods-unpacked/Local-Starter/assets/boar_phantom.png"
+target_size = Vector2( 180, 90 )
+
+[node name="Collision" parent="Hitbox" index="0"]
+shape = SubResource( 1 )
+
+[editable path="Hitbox"]
