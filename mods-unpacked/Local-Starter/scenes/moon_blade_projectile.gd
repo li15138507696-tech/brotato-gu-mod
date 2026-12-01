@@ -6,16 +6,16 @@ const COMBAT = preload("res://mods-unpacked/Local-Starter/scenes/gu_combat.gd")
 const WAKE_POINTS = 7
 var _wake = []
 var _wake_time = 0.0
-var _sword_marks = 0
+var _moon_marks = 0
 
 func shoot() -> void:
 	_wake.clear()
 	_wake_time = 0.0
 	.shoot()
-	_sword_marks = FANG_STATE.get_marks(_get_player_index(), "sword") if is_instance_valid(_hitbox.from) else 0
-	if _sword_marks >= 25:
+	_moon_marks = FANG_STATE.get_marks(_get_player_index(), "moon") if is_instance_valid(_hitbox.from) else 0
+	if _moon_marks >= 25:
 		velocity *= 1.15
-	if _sword_marks >= 50:
+	if _moon_marks >= 50:
 		# shoot_ex resets the remaining pierce count every time this node is reused.
 		_piercing += 1
 	_wake.append(global_position)
@@ -66,7 +66,7 @@ func _on_Hitbox_hit_something(thing_hit: Node, damage_dealt: int) -> void:
 			slash.global_rotation = global_rotation
 			if is_instance_valid(_sprite):
 				slash.modulate.a = _sprite.modulate.a
-			if _sword_marks >= 100 and thing_hit is Enemy and battle is Main and not battle._cleaning_up and is_instance_valid(battle._entity_spawner) and is_instance_valid(_hitbox.from):
+			if _moon_marks >= 100 and thing_hit is Enemy and battle is Main and not battle._cleaning_up and is_instance_valid(battle._entity_spawner) and is_instance_valid(_hitbox.from):
 				var source_weapon = _hitbox.from
 				var source_index = _get_player_index()
 				var splash_damage = int(max(1, round(damage_dealt * 0.35)))

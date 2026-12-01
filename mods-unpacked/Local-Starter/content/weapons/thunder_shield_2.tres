@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=7 format=2]
 
-[ext_resource path="res://items/global/weapon_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/gu_weapon_data.gd" type="Script" id=1]
 [ext_resource path="res://mods-unpacked/Local-Starter/content/textures/thunder_shield_icon.tres" type="Texture" id=2]
 [ext_resource path="res://mods-unpacked/Local-Starter/scenes/thunder_shield_weapon.tscn" type="PackedScene" id=3]
 [ext_resource path="res://mods-unpacked/Local-Starter/content/weapons/thunder_shield_2_stats.tres" type="Resource" id=4]

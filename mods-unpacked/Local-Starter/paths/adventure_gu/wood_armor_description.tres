@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=2]
+
+[ext_resource path="res://effects/weapons/null_effect.gd" type="Script" id=1]
+
+[resource]
+script = ExtResource( 1 )
+key = ""
+text_key = "强化护甲与生命上限，降低移动速度。\n来源：《我的蛊界冒险物语》"
+value = 0
+custom_key = "ri_gu_description"
+storage_method = 0
+effect_sign = 2

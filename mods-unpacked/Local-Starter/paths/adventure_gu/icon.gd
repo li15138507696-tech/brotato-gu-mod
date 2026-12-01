@@ -3,7 +3,7 @@ extends ImageTexture
 const SIZE = 64
 const EMPTY = Color(0, 0, 0, 0)
 
-export(int, "Soul lamp", "Shadow orb", "Flame armor", "Cold marrow", "Earth blade") var kind = -1 setget _set_kind
+export(int, "Soul lamp", "Shadow orb", "Flame armor", "Cold marrow", "Earth blade", "Wood armor", "Blood strength", "Iron skin", "Snake strength") var kind = -1 setget _set_kind
 
 
 func _set_kind(value: int) -> void:
@@ -26,6 +26,10 @@ func _pixel(point: Vector2) -> Color:
 		2: return _armor_pixel(point)
 		3: return _cold_pixel(point)
 		4: return _blade_pixel(point)
+		5: return _wood_armor_pixel(point)
+		6: return _blood_strength_pixel(point)
+		7: return _iron_skin_pixel(point)
+		8: return _snake_strength_pixel(point)
 	return EMPTY
 
 
@@ -96,3 +100,55 @@ func _blade_pixel(point: Vector2) -> Color:
 	if blade.x > -0.78 and blade.x < -0.26 and abs(blade.y) < 0.11:
 		return Color(0.69, 0.48, 0.27) if int((blade.x + 0.78) * 48.0) % 4 == 0 else Color(0.31, 0.17, 0.10)
 	return EMPTY
+
+
+func _wood_armor_pixel(point: Vector2) -> Color:
+	var x = abs(point.x)
+	var edge = max(x + max(0.0, point.y) * 0.7, abs(point.y) * 0.8)
+	if edge > 0.56:
+		return EMPTY
+	if edge > 0.48:
+		return Color(0.76, 0.67, 0.37)
+	if x < 0.04 or abs(point.y + 0.32 - x * 0.8) < 0.035:
+		return Color(0.58, 0.82, 0.35)
+	return Color(0.14, 0.31, 0.17).linear_interpolate(Color(0.41, 0.52, 0.24), 0.5 + sin(x * 37.0) * 0.24)
+
+
+func _blood_strength_pixel(point: Vector2) -> Color:
+	var x = abs(point.x)
+	var y = point.y + 0.08
+	var width = min((y + 0.72) * 0.63, sqrt(max(0.0, 0.28 - pow(y - 0.22, 2))))
+	if x > width or y < -0.72 or y > 0.72:
+		return EMPTY
+	if width - x < 0.055:
+		return Color(0.95, 0.39, 0.35)
+	var vein = abs(y + 0.04 - x * 0.87)
+	if vein < 0.05:
+		return Color(1.0, 0.69, 0.54)
+	return Color(0.26, 0.06, 0.15).linear_interpolate(Color(0.81, 0.15, 0.23), 0.45 + y * 0.32)
+
+
+func _iron_skin_pixel(point: Vector2) -> Color:
+	var x = abs(point.x)
+	var y = point.y
+	var edge = max(x * 1.2, abs(y) * 0.82) + abs(x * y) * 0.7
+	if edge > 0.59:
+		return EMPTY
+	if edge > 0.51:
+		return Color(0.76, 0.84, 0.90)
+	if abs(y + x * 0.55) < 0.04 or abs(y - 0.25 + x * 0.55) < 0.04:
+		return Color(0.18, 0.24, 0.32)
+	return Color(0.26, 0.33, 0.42).linear_interpolate(Color(0.78, 0.86, 0.92), 0.50 - y * 0.5)
+
+
+func _snake_strength_pixel(point: Vector2) -> Color:
+	var x = point.x
+	var y = point.y
+	var head = (point - Vector2(0.29, -0.59)) / Vector2(0.20, 0.14)
+	if head.length_squared() < 1.0:
+		return Color(0.99, 0.85, 0.34) if point.distance_to(Vector2(0.34, -0.61)) < 0.045 else Color(0.42, 0.78, 0.31)
+	var width = (0.71 - y) * 0.11
+	var offset = abs(x + sin(y * 5.5 + 0.22) * 0.34)
+	if y < -0.62 or offset >= width:
+		return EMPTY
+	return Color(0.19, 0.43, 0.25).linear_interpolate(Color(0.68, 0.91, 0.36), 1.0 - offset / width)

@@ -22,6 +22,7 @@ const FANG_LOCALIZATION = preload("res://mods-unpacked/Local-Starter/systems/fan
 const FANG_RUN_SUMMARY = preload("res://mods-unpacked/Local-Starter/systems/fang_yuan_run_summary.gd")
 
 const MOON_PATH = preload("res://mods-unpacked/Local-Starter/paths/moon/register.gd")
+const METAL_PATH = preload("res://mods-unpacked/Local-Starter/paths/metal/register.gd")
 const STRENGTH_PATH = preload("res://mods-unpacked/Local-Starter/paths/strength/register.gd")
 const FLAME_PATH = preload("res://mods-unpacked/Local-Starter/paths/flame/register.gd")
 const ICE_PATH = preload("res://mods-unpacked/Local-Starter/paths/ice/register.gd")
@@ -32,7 +33,6 @@ const FOOD_PATH = preload("res://mods-unpacked/Local-Starter/paths/food/register
 func _init() -> void:
 	ModLoaderMod.install_script_extension("res://mods-unpacked/Local-Starter/extensions/killer_move_inventory.gd")
 	ModLoaderMod.install_script_extension("res://mods-unpacked/Local-Starter/extensions/run_data.gd")
-	ModLoaderMod.install_script_extension("res://mods-unpacked/Local-Starter/extensions/weapon_data_resource_restore.gd")
 
 func _ready() -> void:
 	FANG_LOCALIZATION.register()
@@ -41,7 +41,7 @@ func _ready() -> void:
 	if item_set == null or character == null:
 		ModLoaderLog.error("Cannot load base item set or Fang Yuan", MOD_ID)
 		return
-	var registries = [SWORD_PATH, POISON_PATH, LIGHTNING_PATH, WATER_PATH, EARTH_PATH, MOON_PATH, STRENGTH_PATH, FLAME_PATH, ICE_PATH, BLOOD_PATH, SOUL_PATH, FOOD_PATH, WOOD_PATH, SHADOW_PATH]
+	var registries = [SWORD_PATH, POISON_PATH, LIGHTNING_PATH, WATER_PATH, EARTH_PATH, MOON_PATH, STRENGTH_PATH, FLAME_PATH, ICE_PATH, BLOOD_PATH, SOUL_PATH, FOOD_PATH, WOOD_PATH, SHADOW_PATH, METAL_PATH]
 	for registry in registries:
 		registry.register_content(item_set)
 	character._generate_hashes()
@@ -102,3 +102,12 @@ func _ready() -> void:
 
 func _repair_saved_run() -> void:
 	SAVED_RUN_REPAIR.repair_saved_run()
+
+
+func _exit_tree() -> void:
+	if not is_instance_valid(ItemService) or ItemService.base_game_item_set == null:
+		return
+	for weapon in ItemService.base_game_item_set.weapons:
+		if weapon.weapon_id.begins_with("weapon_ri_"):
+			# The forward upgrade resource and its backlink form a reference cycle.
+			weapon.previous_upgrade = null

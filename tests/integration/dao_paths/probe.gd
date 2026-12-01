@@ -53,6 +53,8 @@ func same_baseline(actual: Dictionary, expected: Dictionary) -> bool:
 func run() -> void:
 	yield(get_tree().create_timer(2.5), "timeout")
 	check_catalog()
+	check_gu_path_labels()
+	check_legacy_weapon_resource_paths()
 	check_formula()
 	check_player_state()
 	if ResourceLoader.exists(STATE_SYNC_PATH):
@@ -71,6 +73,54 @@ func run() -> void:
 	trace.store_line("RESULT failures=" + str(failures))
 	trace.close()
 	get_tree().quit(0 if failures == 0 else 1)
+
+
+func check_gu_path_labels() -> void:
+	var catalog = preload("res://mods-unpacked/Local-Starter/systems/gu_master/catalog.gd")
+	var localization = preload("res://mods-unpacked/Local-Starter/systems/fang_yuan_localization.gd")
+	var previous_locale = TranslationServer.get_locale()
+	var set_data = ItemService.base_game_item_set
+	var moonlight_tiers = 0
+	for data in set_data.weapons + set_data.items:
+		var is_weapon = data is WeaponData
+		var prefix = "weapon_ri_" if is_weapon else "item_ri_"
+		if not data.my_id.begins_with(prefix):
+			continue
+		var path = catalog.get_weapon_path(data.weapon_id) if is_weapon else catalog.get_item_path(data.my_id)
+		if is_weapon and data.weapon_id == "weapon_ri_moon_blade":
+			moonlight_tiers += 1
+			check(path == "moon", "moonlight_gu_moon_path_" + data.my_id)
+		check(not path.empty(), "gu_tag_catalog_" + data.my_id)
+		if path.empty():
+			continue
+		for locale in ["zh", "en"]:
+			TranslationServer.set_locale(locale)
+			var label = "【%s%s】" % [localization.path_name(path, locale == "en"), " Path" if locale == "en" else ""]
+			var description = data.get_effects_text(RunData.DUMMY_PLAYER_INDEX)
+			check(description.begins_with(label) and description.count(label) == 1, "gu_tag_%s_%s" % [locale, data.my_id])
+		TranslationServer.set_locale("zh")
+		trace.store_line("GU_INDEX|%s|%s|%s|%s|%s" % [path, data.weapon_id if is_weapon else data.my_id, tr(data.name), "weapon" if is_weapon else "item", data.can_be_looted])
+	check(moonlight_tiers == 4, "moonlight_gu_all_tiers_registered")
+	TranslationServer.set_locale(previous_locale)
+
+
+func check_legacy_weapon_resource_paths() -> void:
+	var root = "res://mods-unpacked/Local-Starter/content/weapons/"
+	var moonlight = load(root + "moon_blade_1.tres")
+	var serialized_moonlight = moonlight.serialize()
+	serialized_moonlight.stats.projectile_scene = ""
+	var restored_moonlight = moonlight.duplicate()
+	restored_moonlight.deserialize_and_merge(serialized_moonlight)
+	check(restored_moonlight.stats.projectile_scene == moonlight.stats.projectile_scene, "legacy_moonlight_projectile_path_restored")
+	check(serialized_moonlight.stats.projectile_scene == "", "legacy_moonlight_serialized_input_preserved")
+
+	var thunder = load(root + "thunder_burst_1.tres")
+	var serialized_thunder = thunder.serialize()
+	serialized_thunder.effects[0].explosion_scene = ""
+	var restored_thunder = thunder.duplicate()
+	restored_thunder.deserialize_and_merge(serialized_thunder)
+	check(restored_thunder.effects[0].explosion_scene == thunder.effects[0].explosion_scene, "legacy_thunder_explosion_path_restored")
+	check(serialized_thunder.effects[0].explosion_scene == "", "legacy_thunder_serialized_input_preserved")
 
 
 func check_catalog() -> void:
@@ -185,8 +235,11 @@ func check_player_state() -> void:
 	state.marks.formation = 75
 	state.marks.flame = 40
 	check(STATE.get_diverse_path_count(0, state) == 3, "diverse_union_includes_formation_and_equipment")
-	state.marks.sword = 80
+	state.marks.moon = 80
 	check(STATE.get_diverse_path_count(0, state) == 3, "diverse_union_deduplicates_equipment")
+	state.marks.moon = 0
+	state.marks.sword = 80
+	check(STATE.get_diverse_path_count(0, state) == 4, "diverse_union_counts_moonlight_separately_from_sword")
 	var marks_info = STATE.get_path_multiplier_breakdown(0, "sword")
 	check(marks_info.conflict_penalty < STATE.compute_multiplier_from_marks(state.marks, "sword").conflict_penalty, "breakdown_uses_harmony")
 	var offers = STATE.generate_insight_offers(0, state)
@@ -1784,7 +1837,7 @@ func check_adventure_gu() -> void:
 	var leaf = null
 	var items = []
 	var equipment = []
-	var paths = ["soul", "shadow", "flame"]
+	var paths = ["soul", "shadow", "flame", "wood", "blood", "metal", "strength"]
 	var locale = TranslationServer.get_locale()
 	TranslationServer.set_locale("zh")
 	for tier in range(4):
@@ -1799,7 +1852,7 @@ func check_adventure_gu() -> void:
 			leaf = weapon
 		elif weapon != null:
 			check(weapon.previous_upgrade != null and weapon.previous_upgrade.upgrades_into == weapon, "adventure_leaf_upgrade_chain_%d" % (tier + 1))
-	for key in ["soul_lamp", "shadow_orb", "flame_armor"]:
+	for key in ["soul_lamp", "shadow_orb", "flame_armor", "wood_armor", "blood_strength", "iron_skin", "snake_strength"]:
 		var path = root + "paths/adventure_gu/" + key + ".tres"
 		var item = load(path) if ResourceLoader.exists(path) else null
 		var registered = item != null and catalog.get_item_path(item.my_id) == paths[items.size()]
@@ -1826,9 +1879,20 @@ func check_adventure_gu() -> void:
 	RunData.add_weapon(leaf, 0)
 	var armor_before = Utils.get_stat(Keys.stat_armor_hash, 0)
 	var speed_before = Utils.get_stat(Keys.stat_speed_hash, 0)
-	for item in items:
-		RunData.add_item(item, 0)
+	for index in range(3):
+		RunData.add_item(items[index], 0)
 	check(Utils.get_stat(Keys.stat_armor_hash, 0) == armor_before + 5 and Utils.get_stat(Keys.stat_speed_hash, 0) == speed_before - 8, "adventure_flame_armor_equip_stats")
+	var hp_before = Utils.get_stat(Keys.stat_max_hp_hash, 0)
+	RunData.add_item(items[3], 0)
+	check(Utils.get_stat(Keys.stat_armor_hash, 0) == armor_before + 10 and Utils.get_stat(Keys.stat_speed_hash, 0) == speed_before - 18 and Utils.get_stat(Keys.stat_max_hp_hash, 0) == hp_before + 8, "adventure_wood_armor_equip_stats")
+	var damage_before = Utils.get_stat(Keys.stat_percent_damage_hash, 0)
+	RunData.add_item(items[4], 0)
+	check(Utils.get_stat(Keys.stat_percent_damage_hash, 0) == damage_before + 18 and Utils.get_stat(Keys.stat_max_hp_hash, 0) == hp_before + 3, "adventure_blood_strength_equip_stats")
+	RunData.add_item(items[5], 0)
+	check(Utils.get_stat(Keys.stat_armor_hash, 0) == armor_before + 20 and Utils.get_stat(Keys.stat_speed_hash, 0) == speed_before - 36, "adventure_iron_skin_equip_stats")
+	var attack_speed_before = Utils.get_stat(Keys.stat_attack_speed_hash, 0)
+	RunData.add_item(items[6], 0)
+	check(Utils.get_stat(Keys.stat_speed_hash, 0) == speed_before - 26 and Utils.get_stat(Keys.stat_attack_speed_hash, 0) == attack_speed_before + 14, "adventure_snake_strength_equip_stats")
 	STATE.get_state(0).cultivation.legacy = true
 	RunData.current_wave = 1
 	get_tree().paused = false
@@ -1881,6 +1945,10 @@ func check_adventure_gu() -> void:
 	var orb1 = player.get_node_or_null("AdventureShadowOrb1")
 	var orb2 = player.get_node_or_null("AdventureShadowOrb2")
 	check(orb1 != null and orb2 != null and orb1.global_position.distance_to(orb2.global_position) > 10.0, "adventure_shadow_two_distinct_orbs")
+	check(player.get_node_or_null("item_ri_wood_armor_gu_orbit") is Sprite, "adventure_wood_armor_orbit")
+	check(player.get_node_or_null("item_ri_blood_strength_gu_orbit") is Sprite, "adventure_blood_strength_orbit")
+	check(player.get_node_or_null("item_ri_iron_skin_gu_orbit") is Sprite, "adventure_iron_skin_orbit")
+	check(player.get_node_or_null("item_ri_snake_strength_gu_orbit") is Sprite, "adventure_snake_strength_orbit")
 	var old_battle = weakref(battle)
 	get_tree().change_scene(RunData.get_shop_scene_path())
 	yield(get_tree().create_timer(0.6), "timeout")

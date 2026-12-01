@@ -5,7 +5,7 @@ const ROOT = "res://mods-unpacked/Local-Starter/"
 
 static func get_manifest() -> Dictionary:
 	return {
-		"path_id": "sword",
+		"path_id": "moon",
 		"weapon_families": [{ "paths": _family("content/weapons/moon_blade") }]
 	}
 

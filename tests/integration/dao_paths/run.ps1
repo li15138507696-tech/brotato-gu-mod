@@ -55,7 +55,7 @@ if (!(Test-Path $trace)) { throw "Missing trace: $trace" }
 Get-Content $trace
 $log = Join-Path $app 'Brotato/logs/godot.log'
 if (!(Test-Path -LiteralPath $log)) { throw "Missing log: $log" }
-$bad = @(Select-String -Path $log -Pattern 'SCRIPT ERROR|Parse Error|Failed loading resource')
+$bad = @(Select-String -Path $log -Pattern "SCRIPT ERROR|Parse Error|Failed loading resource|Can't call non-static function 'duplicate' in script")
 if ($bad.Count -gt 0) {
     $bad | ForEach-Object { Write-Host $_ }
     throw "Script or resource error in $log"

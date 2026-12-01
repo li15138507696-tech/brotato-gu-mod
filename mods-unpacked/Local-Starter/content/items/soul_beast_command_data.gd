@@ -1,5 +1,8 @@
 extends "res://items/global/item_data.gd"
 
+const PATH_LABEL = preload("res://mods-unpacked/Local-Starter/systems/gu_master/equipment_path_label.gd")
+const DESCRIPTION = preload("res://mods-unpacked/Local-Starter/content/items/soul_beast_description.tres")
+
 
 func get_effects_text(_player_index: int) -> String:
-	return "击杀可魅惑的普通敌人后，必定召出同种友军魂影；生命值为原怪的40%，持续8秒，数量无上限。"
+	return PATH_LABEL.for_item(my_id, tr(DESCRIPTION.text_key))

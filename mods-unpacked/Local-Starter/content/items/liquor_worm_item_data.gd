@@ -2,6 +2,7 @@ extends "res://items/global/item_data.gd"
 
 const CULTIVATION = preload("res://mods-unpacked/Local-Starter/systems/cultivation/state.gd")
 const GU_STATE = preload("res://mods-unpacked/Local-Starter/systems/gu_master/state.gd")
+const PATH_LABEL = preload("res://mods-unpacked/Local-Starter/systems/gu_master/equipment_path_label.gd")
 export(int) var liquor_rank = 1
 
 func _get_tracking_text(player_index: int) -> String:
@@ -38,4 +39,4 @@ func get_effects_text(player_index: int) -> String:
 			else:
 				var rank_name = CULTIVATION.ZHUAN_NAMES[current]
 				text += "\n[color=#FCD34D]当前已达%s，需在炼蛊台升炼酒虫后方可继续精炼。[/color]" % rank_name
-	return text
+	return PATH_LABEL.for_item(my_id, text)

@@ -7,7 +7,7 @@ const WEAPON_PATH_MAP = {
 	"weapon_ri_white_boar_gu": "strength",
 	"weapon_ri_giant_spirit_body_gu": "strength",
 	"weapon_ri_sword_gu": "sword",
-	"weapon_ri_moon_blade": "sword",
+	"weapon_ri_moon_blade": "moon",
 	"weapon_ri_fire_snake": "flame",
 	"weapon_ri_ice_blade": "ice",
 	"weapon_ri_thunder_burst": "lightning",

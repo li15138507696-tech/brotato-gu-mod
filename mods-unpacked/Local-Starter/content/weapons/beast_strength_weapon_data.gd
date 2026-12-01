@@ -1,4 +1,4 @@
-extends "res://items/global/weapon_data.gd"
+extends "res://mods-unpacked/Local-Starter/content/weapons/gu_weapon_data.gd"
 
 export(int) var growth_kill_threshold = 20
 export(int) var growth_kill_progress = 0

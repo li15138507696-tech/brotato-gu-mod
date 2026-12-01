@@ -1,6 +1,6 @@
 [gd_resource type="Resource" load_steps=4 format=2]
 
-[ext_resource path="res://items/global/item_data.gd" type="Script" id=1]
+[ext_resource path="res://mods-unpacked/Local-Starter/content/items/gu_item_data.gd" type="Script" id=1]
 [ext_resource path="res://mods-unpacked/Local-Starter/content/textures/all_out_effort_gu_icon.tres" type="Texture" id=2]
 [ext_resource path="res://mods-unpacked/Local-Starter/content/items/all_out_effort_description.tres" type="Resource" id=3]
 

@@ -42,10 +42,10 @@ const BREAKTHROUGH_EFFECTS = {
 		100: ["白豕蛊召出兽影时有35%概率追加一只；万我虚影命中引发冲击波。", "White Boar has a 35% chance to spawn an extra phantom when it spawns one. Myriad Self phantom hits trigger a shockwave."]
 	},
 	"sword": {
-		25: ["剑蛊攻击范围和飞剑速度 +15%；月刃飞行速度 +15%。", "Sword Gu range and flying sword speed +15%. Moon Blade projectile speed +15%."],
-		50: ["剑蛊回程命中显示剑斩；月刃蛊穿透 +2（武器和弹体各 +1），暴击率 +6个百分点。", "Returning Sword Gu hits show a slash. Moon Blade gains two pierces (one from the weapon and one from the projectile) and +6 percentage points of crit chance."],
+		25: ["剑蛊攻击范围和飞剑速度 +15%。", "Sword Gu range and flying sword speed +15%."],
+		50: ["剑蛊回程命中显示剑斩。", "Returning Sword Gu hits show a slash."],
 		75: ["剑蛊多放出一把基础飞剑，剑道组合从3次蓄力降至2次。", "Sword Gu launches one extra base flying sword and primes its combo in two charges instead of three."],
-		100: ["每把飞剑首次命中对65范围内最多3个额外敌人造成45%伤害；月刃命中对65范围内敌人溅射35%伤害。", "Each flying sword's first hit splashes 45% damage to up to three other enemies within 65 px. Moon Blade hits splash 35% damage within 65 px."]
+		100: ["每把飞剑首次命中对65范围内最多3个额外敌人造成45%伤害。", "Each flying sword's first hit splashes 45% damage to up to three other enemies within 65 px."]
 	},
 	"ice": {
 		25: ["冰刃命中减速20%，持续1秒", "Ice Blade slows by 20% for 1 second"],
@@ -216,10 +216,10 @@ const BREAKTHROUGH_EFFECTS = {
 		100: ["虚实莫测：退出虚化或生命低于 40% 时，有 40% 概率获得 1 层相位虚护，冷却 12 秒。", "Phase Guard: On leaving phase or when below 40% HP, roll a 40% chance for one layer of protection, on a 12-second cooldown."]
 	},
 	"moon": {
-		25: ["月相初轮：每 4 秒轮换月相，新月移速 +10%，弦月暴击率 +8%，满月全伤 +15%。", "Lunar Cycle: Rotate phases every 4 seconds. New moon grants +10% speed, quarter moon +8% crit chance, and full moon +15% damage."],
-		50: ["月华清辉：进入满月时释放半径 220 的月环，击退敌人并造成元素加成伤害。", "Full Moon Halo: Entering full moon releases a 220 px ring that knocks back enemies and deals Elemental-scaled damage."],
+		25: ["月相初轮：每 4 秒轮换月相，新月移速 +10%，弦月暴击率 +8%，满月全伤 +15%。月光蛊的月刃飞行速度 +15%。", "Lunar Cycle: Rotate phases every 4 seconds. New moon grants +10% speed, quarter moon +8% crit chance, and full moon +15% damage. Moonlight Gu projectiles fly 15% faster."],
+		50: ["月华清辉：进入满月时释放半径 220 的月环，击退敌人并造成元素加成伤害。月光蛊穿透 +2（武器和弹体各 +1），暴击率 +6 个百分点。", "Full Moon Halo: Entering full moon releases a 220 px ring that knocks back enemies and deals Elemental-scaled damage. Moonlight Gu gains two pierces (one from the weapon and one from the projectile) and +6 percentage points of crit chance."],
 		75: ["月影重刃：弦月和满月期间，每 4 次非派生攻击向最近敌人射出穿透月刃，伤害受元素和远程伤害加成。", "Crescent Strike: During quarter and full moon, every four primary attacks launch a piercing crescent at the nearest enemy, scaling with elemental and ranged damage."],
-		100: ["古月同辉：装备任意阶月光蛊时，满月额外齐射 4 道弯月刃，每 10 点月道痕额外强化齐射。", "Ancient Moonlight: With any tier of Moon Blade equipped, full moon fires four extra crescents. Each 10 Moon marks strengthens the volley."]
+		100: ["古月同辉：装备任意阶月光蛊时，满月额外齐射 4 道弯月刃，每 10 点月道痕额外强化齐射。月光蛊的月刃命中时对 65 范围内敌人溅射 35% 伤害。", "Ancient Moonlight: With any tier of Moonlight Gu equipped, full moon fires four extra crescents. Each 10 Moon marks strengthens the volley. Moonlight Gu projectile hits splash 35% damage within 65 px."]
 	},
 	"transformation": {
 		25: ["化形强身：每条达到 10 痕的流派提供最大生命 +1、移速 +1%；其他流派计算互斥时可抵扣至多 35 点变化道痕。", "Body Shaping: Each path with at least 10 marks grants +1 max HP and +1% speed. Up to 35 Transformation marks are ignored when calculating other paths' conflict."],
